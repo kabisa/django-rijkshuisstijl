@@ -31,11 +31,12 @@ export class ViewNavigation {
     update(e) {
         let path = e.path || (e.composedPath && e.composedPath());
         let buttonClicked = e.target.dataset.toggleModifier && e.target.dataset.toggleModifier === MODIFIER_MENU_OPEN;
-        let iconClicked = e.target.parentElement.dataset.toggleModifier && e.target.parentElement.dataset.toggleModifier === MODIFIER_MENU_OPEN;
+        // The target can be <html> (no parentElement) or an SVG (className is not a string).
+        let iconClicked = !!e.target.parentElement && e.target.parentElement.dataset.toggleModifier === MODIFIER_MENU_OPEN;
         let inputClicked = e.target.tagName === 'INPUT';
         let labelClicked = e.target.tagName === 'LABEL';
-        let facetClicked = e.target.className.includes('facet');
-        let toggleClicked = e.target.className.includes('toggle') || e.target.parentElement.className.includes('toggle');
+        let facetClicked = String(e.target.className).includes('facet');
+        let toggleClicked = String(e.target.className).includes('toggle') || (!!e.target.parentElement && String(e.target.parentElement.className).includes('toggle'));
 
         if (buttonClicked || iconClicked || inputClicked || labelClicked || facetClicked || toggleClicked) {
             return;

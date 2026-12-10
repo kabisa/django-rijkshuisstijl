@@ -111,7 +111,11 @@ class Tabs {
      */
     onClick(e) {
         e.preventDefault();
-        let link = e.target;
+        // The click can land on an element inside the link.
+        let link = e.target.closest('[href]');
+        if (!link) {
+            return;
+        }
         let id = link.attributes.href.value.replace('#', '');
         history.pushState({}, document.title, link);
         this.activateTab(id);
